@@ -1,0 +1,34 @@
+name: CI Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.10', '3.11', '3.12']
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Validate JSON Database Integrity
+      run: |
+        python -c "import json; data = json.load(open('resources/apis.json', encoding='utf-8')); print(f'Validated {len(data)} categories successfully')"
+
+    - name: Run Tool CLI Tests
+      run: |
+        python scripts/api_tool.py categories
+        python scripts/api_tool.py search weather
+        python scripts/api_tool.py search currency
+        python -m unittest discover tests/

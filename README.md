@@ -7,6 +7,7 @@
 基于 [n0shake/Public-APIs](https://github.com/n0shake/Public-APIs) 深度整理，支持使用**自然语言**智能检索并直接调用 **59+ 个分类、480+ 个公开 API**。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
+[![CI Tests](https://github.com/a814216752/public-apis-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/a814216752/public-apis-skill/actions/workflows/ci.yml)
 [![Skills Standard](https://img.shields.io/badge/Agent_Skills-Compatible-success?style=flat-square)](https://skills.sh)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)](https://python.org)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/a814216752/public-apis-skill/pulls)
